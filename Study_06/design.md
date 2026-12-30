@@ -1,0 +1,3 @@
+Exploratory follow-up after Study 05. Written before computing the new matched estimates. No external registration.
+Primary: among valid same-day study / nonstudy / study triples with a named origin, calculate endpoint overlap on six named types minus mean overlap with other valid study endpoints for that student and final beep on different days. Require at least one donor. Event-weighted, percentile interval resampling students.
+Secondary: estimate the same statistic for three study reports and for adjacent study reports. Contrast the two triples and inspect shared students. Check Jaccard, equal student weighting, single origins, excluding lectures, matching block, weekday, previous status and donor label count. Additional analyses exploratory. No causal inference.

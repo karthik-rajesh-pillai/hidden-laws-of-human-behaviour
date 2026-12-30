@@ -1,0 +1,1 @@
+Python 3.12.16 on Linux. Public OSF codebook SHA-256 2d0f95549f9a7388491ed371abb2dcc4bae9c386f4b96e84dc58d7ab0e46af38.

@@ -1,0 +1,9 @@
+target,interest_high,obligation_high,n,people,rate
+next,False,False,876,191,0.7351598173515982
+next,False,True,894,199,0.7337807606263982
+next,True,False,1299,222,0.7682832948421863
+next,True,True,969,193,0.7770897832817337
+break,False,False,131,83,0.4122137404580153
+break,False,True,133,79,0.3533834586466165
+break,True,False,154,94,0.43506493506493504
+break,True,True,115,81,0.4608695652173913

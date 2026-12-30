@@ -1,0 +1,2 @@
+verify.py exit code 0
+Passed initial-run, outcome decomposition, count and interval checks.

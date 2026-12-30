@@ -1,0 +1,2 @@
+verify.py exit code 0
+Verified counts, component sums, bounds and repeated estimates

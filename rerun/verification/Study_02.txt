@@ -1,0 +1,2 @@
+verify.py exit code 0
+Score, sample, decomposition and matching checks passed.

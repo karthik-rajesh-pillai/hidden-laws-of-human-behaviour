@@ -1,0 +1,2 @@
+verify.py exit code 0
+Checked first run, sample counts, task overlaps, model comparisons and intervals.

@@ -1,0 +1,2 @@
+verify.py exit code 0
+Verified sample sizes, weighted losses, probability and distribution checks

@@ -1,0 +1,2 @@
+verify.py exit code 0
+Prior model scores, group contrasts, module repeatability, and overlap checks passed.

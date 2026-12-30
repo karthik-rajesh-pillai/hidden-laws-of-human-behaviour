@@ -1,0 +1,2 @@
+verify.py exit code 0
+Verified event counts, paired scores, two-stage products, simulation counts, calibration, matched users, and audit agreement.

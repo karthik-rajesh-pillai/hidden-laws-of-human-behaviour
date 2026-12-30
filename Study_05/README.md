@@ -1,0 +1,24 @@
+# Study 05 | Motivation and the next study interval
+Private research work. Python 3.12. Aggregate outputs only. No student records or cross-dataset identifiers are included. Do not combine these individuals with earlier US diaries.
+
+## Reproduce
+
+    python -m pip install -r requirements.txt
+    python analyse.py
+    python verify.py
+    python report.py
+
+Run in one directory. analyse.py calls extension.py locally. It downloads the original STECCO data esm.csv from https://osf.io/download/gnxw7/ and validates its SHA-256 against the OSF file metadata. If download fails, save that file locally as esm.csv and rerun. The original codebook (version 1.0, July 31 2022) is at https://osf.io/download/csfwg/ . Project https://osf.io/bhq3p/ . The analysis uses the original data, not the openESM harmonised version. Report text is fixed to this snapshot. Keep individual records out of version control.
+
+## Variables and timing
+id identifies a student. day0 identifies a measurement day (0–13); days 0–6 and 7–13 are two measurement blocks, not consecutive calendar weeks. beep is one of five daytime signals. An eligible prompt is complete, not flagged late, and has a valid binary study response DS01. Pair within id and day0 with beep+1; the break test additionally requires beep+2. Intervals lacking a required observation are never bridged. The first question covers time since waking, later ones since the previous survey. If an earlier prompt was missed the starting window may be longer; the known-start check requires the first signal or a valid preceding signal. Study status covers any academic work, including timetabled classes. IV01_01 is the prompt timestamp. It is used to verify sequence and to describe time spacing, never as a future predictor.
+
+DS03 measures current study duration in five bands. DS02_01 through DS02_07 are indicators for lecture/seminar/lab, presentation, group work, assignments, reading, preparation/follow-up or other. The raw CSV uses boolean flags. Multiple tasks can be selected. SM04_01 to SM04_08 ask about disappointment of others, obligation, anticipated bad feelings, proving oneself, personal importance, understanding, interest and enjoyment. Responses outside 1–7 are missing. Never substitute DS15 non-study motives for study motives. The task match excludes "other" and requires a named initial task plus a known subsequent non-study interval or complete follow-up task flags. A match means at least one shared named task type, not the same assignment.
+
+## Decisions and uncertainty
+plan.md is a working plan, not a public registration. The two original ratings entered jointly. The eight-item analysis, importance follow-ups, new-person split and task overlap are exploratory. Linear probability models demean within student (or student-day), and use a student-clustered sandwich covariance with a finite-sample adjustment for absorbed group intercepts and regressor rank. Intervals use a t reference with student count minus one degrees of freedom. Single-observation groups are excluded. The coefficients are additive probability differences per scale point. No causal interpretation. Ratings are simultaneous self-reports. Duration and type can be consequences as well as correlates of motivation. Consistent signs across exploratory subsets are not independent replication. Holm adjustment applies to the eight simultaneous rating tests only.
+
+Forecasts use L2 logistic regression with C=1. No student identifiers, personal averages or future responses enter predictors. Context includes prompt index, weekday, current study duration band and task indicators. We compare both measurement blocks in time and run five mutually exclusive participant folds across both blocks. The latter is a transfer check, not a temporal forecast. For each evaluation compare loss on identical observations and bootstrap students 3,000 times with seed 208. Percentile ranges condition on the fitted predictions and do not include refit uncertainty. Overlapping pairs and repeated measures motivate resampling entire students. Cases with many observations count more; the sample is not nationally weighted.
+
+## Tables
+raw_rates.csv gives descriptive high (5–7) versus lower (1–4) comparisons. within.csv reports within-student estimates and sensitivity analyses. next observed models the availability of the next response. exploratory.csv adds eight-item checks and adjusted p values. tasks.csv and task_effects.csv report named-task matches and estimates. forecast.csv and extra_forecasts.csv give losses, accuracy and paired differences. Positive gain means lower log loss than context alone. initial.csv is the initial time-split run before subsequent analyses. run.txt includes sample and audit diagnostics. Probability and accuracy columns are fractions. The report shows percentage points where indicated.

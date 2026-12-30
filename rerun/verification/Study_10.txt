@@ -1,0 +1,2 @@
+verify.py exit code 0
+All profiles, primary ratios, group counts and lag comparisons verified.
